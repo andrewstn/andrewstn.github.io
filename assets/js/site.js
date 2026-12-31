@@ -82,6 +82,16 @@
     paint();
   }
 
+  // Repeating the current fragment doesn't fire hashchange.
+  document.querySelectorAll('header a[href^="#"], footer a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (link.hash !== location.hash || event.defaultPrevented) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      route();
+    });
+  });
+
   window.addEventListener('hashchange', route);
   window.addEventListener('preview-writing', route);
   // Give the local editor a chance to capture the original markup before routing.
