@@ -39,7 +39,8 @@ function drawPrint(canvas, scene, dark) {
   const night = scene === 2;
   const paper = dark && !night ? [26, 26, 24] : [248, 245, 237];
   const ink = dark && !night ? [244, 240, 228] : [26, 27, 23];
-  const accent = dark ? [255, 137, 89] : [227, 75, 29];
+  // Nightfall has a dark sky in both themes. Match the Garnet tones in site.css.
+  const accent = dark || night ? [255, 120, 134] : [178, 34, 60];
   const sunX = w * (water ? .315 : night ? .59 : .704);
   const sunY = h * (water ? .31 : night ? .165 : .275);
   const radius = h * (water ? .159 : night ? .083 : .139);

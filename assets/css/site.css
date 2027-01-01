@@ -27,7 +27,7 @@
   --ink: #1a1a18;
   --muted: #625f57;
   --rule: #cfcac0;
-  --accent: #e34b1d;
+  --accent: #b2223c;
   --gutter: 4.25vw;
   font: 400 clamp(16px, 1.28vw, 26px)/1.45 'DM Sans', Arial, sans-serif;
   letter-spacing: -.023em;
@@ -40,7 +40,7 @@
   --ink: #f8f5ed;
   --rule: #45453e;
   --muted: #c2bfb5;
-  --accent: #ff8959;
+  --accent: #ff7886;
   color-scheme: dark;
 }
 * {
@@ -112,15 +112,13 @@ header {
   border-bottom: 1px solid var(--ink);
 }
 .mark {
-  gap: .45rem;
+  gap: .55em;
   min-height: 44px;
 }
-.mark:before {
-  content: "";
-  width: .74em;
-  height: .74em;
-  border-radius: 50%;
-  background: var(--accent);
+.mark svg {
+  width: 1.42em;
+  height: 1.42em;
+  flex: none;
 }
 nav, footer div {
   gap: clamp(18px, 2.45vw, 60px);
@@ -599,9 +597,6 @@ input {
 @media (max-width:360px) {
   nav {
     gap: 10px;
-  }
-  .mark:before {
-    display: none;
   }
   header {
     font-size: 14px;

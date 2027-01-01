@@ -6,7 +6,7 @@
   const mode = document.querySelector('#mode');
   const canvas = document.querySelector('.prints canvas');
   const prints = [
-    { title: 'Still water', scene: 1, alt: 'An orange sun reflected in a lake between two wooded hills.' },
+    { title: 'Still water', scene: 1, alt: 'A sun reflected in a lake between two wooded hills.' },
     { title: 'Ridgeline', scene: 0, alt: 'Birds above layers of forested ridges at sunrise.' },
     { title: 'Nightfall', scene: 2, alt: 'A crescent moon above a mountain pass.' }
   ];

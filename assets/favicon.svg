@@ -1,1 +1,10 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='#e34b1d'/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <style>
+    :root { color: #1a1a18; --accent: #b2223c; }
+    @media (prefers-color-scheme: dark) {
+      :root { color: #f8f5ed; --accent: #ff7886; }
+    }
+  </style>
+  <path fill="currentColor" fill-rule="evenodd" d="M24 3h7v26h-7v-3.2A12.3 12.3 0 0 1 15 30C6.8 30 1 24 1 16S6.8 2 15 2a12.3 12.3 0 0 1 9 4.2Zm-8 6a7 7 0 1 0 0 14 7 7 0 1 0 0-14Z"/>
+  <circle fill="var(--accent)" cx="16" cy="16" r="4"/>
+</svg>
