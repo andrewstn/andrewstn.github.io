@@ -25,10 +25,7 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <header>
-      <a class="mark" href="#home" aria-label="Andrew Stoneman, home">
-        <span class="location">Home</span>
-        <span class="smallHome">Home</span>
-      </a>
+      <a class="mark" href="#home">Home</a>
       <nav aria-label="Main">
         <a href="#work">Work</a>
         <a href="#about">About</a>
@@ -43,11 +40,14 @@
 
         <section class="hero" aria-label="Introduction">
           <h1>Andrew Stoneman</h1>
+          <div class="intro-row">
+            <div class="statement" id="intro">I study computer science and engineering at Ohio State.
+I build web applications with a focus on backend systems, database performance, and user experience.</div>
+            <span class="intro-email">andrewstoneman77{at}gmail{dot}com</span>
+          </div>
           <figure class="prints" aria-label="Landscape series">
             <canvas role="img" aria-label="An orange sun reflected in a lake between two wooded hills."></canvas>
             <figcaption>
-              <div class="statement" id="intro">I study computer science and engineering at Ohio State.
-I build web apps and enjoy working on backend systems, database performance, and user experience.</div>
               <div class="controls">
                 <span aria-live="polite" aria-atomic="true"><span class="number">01 / 03</span><span class="name">Still water</span></span>
                 <button aria-label="Previous print" id="prev"><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M25 10H2m9-9-9 9 9 9"/></svg></button>
@@ -151,15 +151,14 @@ I build web apps and enjoy working on backend systems, database performance, and
           <h2>Background</h2>
           <div class="entries bodycopy" id="bio">I’m Andrew, a B.S./M.S. computer science and engineering student at The Ohio State University in Columbus.
 
-I'm interested in backend development, database performance, and user experience. I like the part of building software that comes after people start using it. What’s slowing down a search? How do you change something without breaking the parts people rely on?</div>
+I like the part of building software that comes after people start using it. What’s slowing down a search? How do you change something without breaking the parts people rely on?</div>
         </section>
 
         <section id="interests" class="group">
           <h2>Other Interests</h2>
-          <div class="entries bodycopy" id="interestCopy">I’m also interested in computer networking and artificial intelligence. I enjoy staying up to date with and exploring new technologies and building projects that align with my interests and values.
+          <div class="entries bodycopy" id="interestCopy">Beyond web development, I’m interested in computer networking and artificial intelligence.
 
-            Personally, I enjoy listening to music, collecting vinyl records, and playing video games. I'm big into Old School RuneScape currently!
-          </div>
+Outside of computer science, I enjoy listening to music, collecting vinyl records, and playing video games. Lately, I’ve been spending a lot of time on Old School RuneScape.</div>
         </section>
 
         <section class="group">
@@ -190,7 +189,7 @@ I'm interested in backend development, database performance, and user experience
         <section class="group">
           <h2>Get in touch</h2>
           <div class="entries">
-            <a><span>Email</span>andrewstoneman77{at}gmail{dot}com</a>
+            <div class="contact-email"><span>Email</span><span>andrewstoneman77{at}gmail{dot}com</span></div>
             <a href="https://www.linkedin.com/in/andrewstn/"><span>LinkedIn</span><span>linkedin.com/in/andrewstn</span></a>
             <a href="https://github.com/andrewstn"><span>GitHub</span><span>github.com/andrewstn</span></a>
           </div>
