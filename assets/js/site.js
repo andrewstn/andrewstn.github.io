@@ -11,16 +11,50 @@
     { title: 'Nightfall', scene: 2, alt: 'A crescent moon above a mountain pass.' }
   ];
   let index = 0;
-  let lastDraw;
+  let drawnScene;
+  let variant;
+  const printFrames = new Map();
   let resizeTimer;
+
+  function clearFrames() {
+    // Release the backing stores without waiting for garbage collection.
+    for (const frame of printFrames.values()) frame.width = 0;
+    printFrames.clear();
+  }
 
   function paint() {
     const dark = root.hasAttribute('data-dark');
     mode.setAttribute('aria-pressed', String(dark));
-    const key = [canvas.clientWidth, canvas.clientHeight, dark, index].join('/');
-    if (!canvas.clientWidth || key === lastDraw) return;
-    drawPrint(canvas, prints[index].scene, dark);
-    lastDraw = key;
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) {
+      // Keep the displayed print for a return to Home, but free the copies.
+      clearFrames();
+      return;
+    }
+    const key = [width, height, dark].join('/');
+    if (key !== variant) {
+      clearFrames();
+      drawnScene = undefined;
+      variant = key;
+    }
+
+    const scene = prints[index].scene;
+    if (drawnScene === scene) return;
+
+    // Save a print only when leaving it. The first view needs no extra canvas.
+    if (drawnScene !== undefined && !printFrames.has(drawnScene)) {
+      const copy = document.createElement('canvas');
+      copy.width = canvas.width;
+      copy.height = canvas.height;
+      copy.getContext('2d').drawImage(canvas, 0, 0);
+      printFrames.set(drawnScene, copy);
+    }
+    if (printFrames.has(scene)) {
+      canvas.getContext('2d').drawImage(printFrames.get(scene), 0, 0);
+    } else {
+      drawPrint(canvas, scene, dark);
+    }
+    drawnScene = scene;
   }
 
   function changePrint(step) {
